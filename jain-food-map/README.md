@@ -32,6 +32,8 @@ There is a deployment bundle in [deploy/raspberry-pi](/Users/deepsanghavi/projec
 
 For a Cloudflare Tunnel setup, use `HOST=127.0.0.1` and `COOKIE_SECURE=true` so the app only listens locally on the Pi while cookies stay secure for the public HTTPS URL served through Cloudflare.
 
+If you want to open the app directly on your LAN at something like `http://pinas.local:4173`, use `HOST=0.0.0.0` and `COOKIE_SECURE=false` instead.
+
 ## Notes
 
 - Data is stored in [/Users/deepsanghavi/projects/jain-food-map/data/db.json](/Users/deepsanghavi/projects/jain-food-map/data/db.json).

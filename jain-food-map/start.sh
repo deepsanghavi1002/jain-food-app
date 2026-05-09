@@ -3,10 +3,16 @@
 set -euo pipefail
 
 PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
+ROOT_ENV_FILE="$PROJECT_DIR/.env"
+PI_ENV_FILE="$PROJECT_DIR/deploy/raspberry-pi/jain-food-map.env"
 
-if [ -f "$PROJECT_DIR/.env" ]; then
+if [ -f "$ROOT_ENV_FILE" ]; then
   set -a
-  . "$PROJECT_DIR/.env"
+  . "$ROOT_ENV_FILE"
+  set +a
+elif [ -f "$PI_ENV_FILE" ]; then
+  set -a
+  . "$PI_ENV_FILE"
   set +a
 fi
 
