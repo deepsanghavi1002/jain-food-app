@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jain Food Map</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Community-maintained map</p>
+          <h1>Log in, find Jain food, and help keep the data honest.</h1>
+          <p class="hero-text">
+            This app is built for crowdsourcing. Members can add new places,
+            confirm existing menu options, and flag listings when a restaurant's
+            Jain-friendly dishes or kitchen practices change.
+          </p>
+          <div class="hero-actions">
+            <button id="locateButton" class="button button-primary" type="button">
+              Use my location
+            </button>
+            <button id="showAllButton" class="button button-secondary" type="button">
+              Show all spots
+            </button>
+            <button id="refreshButton" class="button button-ghost" type="button">
+              Reload community data
+            </button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <p class="card-label">Community snapshot</p>
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span class="metric-value" id="spotsCount">0</span>
+              <span class="metric-label">Shared spots</span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-value" id="contributorsCount">0</span>
+              <span class="metric-label">Contributors</span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-value" id="verifiedCount">0</span>
+              <span class="metric-label">Verified</span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-value" id="reviewCount">0</span>
+              <span class="metric-label">Need review</span>
+            </article>
+          </div>
+          <div id="authSummary" class="auth-summary"></div>
+        </div>
+      </header>
+
+      <main class="app-grid">
+        <aside class="sidebar">
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>Member access</h2>
+              <p>Anyone can browse. Members can add places and verify listings.</p>
+            </div>
+            <div id="authTabs" class="auth-tabs" role="tablist" aria-label="Authentication mode">
+              <button class="pill is-active" data-auth-mode="login" type="button">Log in</button>
+              <button class="pill" data-auth-mode="register" type="button">Create account</button>
+            </div>
+            <div id="signedInCard" class="signed-in-card is-hidden"></div>
+            <form id="authForm" class="stacked-form">
+              <label id="displayNameField" class="is-hidden">
+                Display name
+                <input
+                  id="displayNameInput"
+                  name="displayName"
+                  type="text"
+                  placeholder="Ami Shah"
+                  autocomplete="name"
+                />
+              </label>
+              <label>
+                Email
+                <input
+                  id="emailInput"
+                  name="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                />
+              </label>
+              <label>
+                Password
+                <input
+                  id="passwordInput"
+                  name="password"
+                  type="password"
+                  placeholder="At least 6 characters"
+                  autocomplete="current-password"
+                  required
+                />
+              </label>
+              <button id="authSubmitButton" class="button button-primary" type="submit">
+                Log in
+              </button>
+            </form>
+            <p id="authHelper" class="panel-helper">
+              Log in to add new restaurants or confirm that a menu is still Jain-friendly.
+            </p>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>Add a place</h2>
+              <p>
+                Add a restaurant with dish options and notes about how to order Jain food.
+              </p>
+            </div>
+            <div id="contributionGate" class="helper-banner"></div>
+            <form id="restaurantForm" class="stacked-form">
+              <label>
+                Restaurant name
+                <input id="nameInput" name="name" type="text" placeholder="Saffron Leaf" required />
+              </label>
+              <label>
+                Address or area
+                <input
+                  id="addressInput"
+                  name="address"
+                  type="text"
+                  placeholder="Jersey City, NJ"
+                  required
+                />
+              </label>
+              <label>
+                Jain dish options
+                <textarea
+                  id="dishesInput"
+                  name="dishes"
+                  rows="4"
+                  placeholder="Jain pav bhaji | ask for no potato&#10;Paneer tikka | no onion or garlic marinade"
+                  required
+                ></textarea>
+              </label>
+              <label>
+                Ordering notes
+                <textarea
+                  id="notesInput"
+                  name="notes"
+                  rows="3"
+                  placeholder="Staff understands Jain prep when you mention no root vegetables."
+                ></textarea>
+              </label>
+              <div class="coordinate-row">
+                <label>
+                  Latitude
+                  <input
+                    id="latInput"
+                    name="latitude"
+                    type="number"
+                    step="any"
+                    placeholder="40.7128"
+                    required
+                  />
+                </label>
+                <label>
+                  Longitude
+                  <input
+                    id="lngInput"
+                    name="longitude"
+                    type="number"
+                    step="any"
+                    placeholder="-74.0060"
+                    required
+                  />
+                </label>
+              </div>
+              <fieldset class="tags">
+                <legend>Quick tags</legend>
+                <label><input name="tags" type="checkbox" value="Pure Veg" /> Pure veg</label>
+                <label><input name="tags" type="checkbox" value="Vegan Options" /> Vegan options</label>
+                <label><input name="tags" type="checkbox" value="Custom Jain Prep" /> Custom Jain prep</label>
+                <label><input name="tags" type="checkbox" value="Family Friendly" /> Family friendly</label>
+                <label><input name="tags" type="checkbox" value="Clearly Marked Menu" /> Clearly marked menu</label>
+              </fieldset>
+              <div class="form-actions">
+                <button id="restaurantSubmitButton" class="button button-primary" type="submit">
+                  Add restaurant
+                </button>
+                <button id="resetButton" class="button button-ghost" type="button">Clear form</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>Verify or flag changes</h2>
+              <p>
+                Help maintain the data by confirming a listing is still accurate or marking it for review.
+              </p>
+            </div>
+            <div id="selectedRestaurantState" class="selected-card"></div>
+            <form id="verificationForm" class="stacked-form">
+              <fieldset id="verificationModes" class="mode-switch">
+                <legend>Update type</legend>
+                <label>
+                  <input name="verificationAction" type="radio" value="verified" checked />
+                  Still accurate
+                </label>
+                <label>
+                  <input name="verificationAction" type="radio" value="needs_review" />
+                  Menu changed or needs review
+                </label>
+              </fieldset>
+              <label>
+                Note for the community
+                <textarea
+                  id="verificationNoteInput"
+                  name="verificationNote"
+                  rows="3"
+                  placeholder="Example: They still have Jain dosa, but chutney recipe changed."
+                ></textarea>
+              </label>
+              <button id="verificationSubmitButton" class="button button-primary" type="submit">
+                Submit update
+              </button>
+            </form>
+          </section>
+        </aside>
+
+        <section class="map-panel">
+          <div class="map-toolbar">
+            <div>
+              <p class="eyebrow">Browse community data</p>
+              <h2>Find Jain-friendly options near you</h2>
+            </div>
+          </div>
+          <div id="statusMessage" class="status-banner" role="status" aria-live="polite">
+            Browse shared listings, then sign in to add or verify spots.
+          </div>
+          <div class="map-search-strip">
+            <label class="search-label">
+              <span class="sr-only">Search restaurants</span>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Search restaurants, dishes, notes, or tags..."
+              />
+            </label>
+            <div class="filter-pills" id="filterPills">
+              <button class="pill is-active" data-filter="All" type="button">All</button>
+              <button class="pill" data-filter="Verified" type="button">Verified</button>
+              <button class="pill" data-filter="Needs Review" type="button">Needs review</button>
+              <button class="pill" data-filter="Pure Veg" type="button">Pure veg</button>
+              <button class="pill" data-filter="Custom Jain Prep" type="button">Custom Jain prep</button>
+            </div>
+          </div>
+          <div class="map-layout">
+            <div class="map-column">
+              <div id="map" class="map" aria-label="Map of Jain-friendly restaurants"></div>
+            </div>
+            <aside class="activity-panel">
+              <div class="results-header">
+                <h3>Recent activity</h3>
+                <button id="activityRefreshButton" class="button button-ghost" type="button">
+                  Refresh
+                </button>
+              </div>
+              <div id="activityList" class="activity-list" aria-live="polite"></div>
+            </aside>
+          </div>
+          <section class="results-panel">
+            <div class="results-header">
+              <h3>Restaurants</h3>
+              <div id="restaurantCount" class="count-label"></div>
+            </div>
+            <div id="restaurantList" class="restaurant-list" aria-live="polite"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <template id="restaurantCardTemplate">
+      <article class="restaurant-card">
+        <div class="restaurant-card-top">
+          <div>
+            <div class="status-and-title">
+              <span class="status-badge"></span>
+              <h3 class="restaurant-title"></h3>
+            </div>
+            <p class="restaurant-address"></p>
+          </div>
+          <button class="button button-ghost focus-button" data-intent="focus" type="button">
+            View on map
+          </button>
+        </div>
+        <p class="restaurant-meta"></p>
+        <div class="dish-list"></div>
+        <p class="restaurant-notes"></p>
+        <div class="tag-row"></div>
+        <div class="verification-summary"></div>
+        <div class="card-actions">
+          <button class="button button-secondary" data-intent="verified" type="button">
+            Mark verified
+          </button>
+          <button class="button button-warning" data-intent="needs_review" type="button">
+            Report change
+          </button>
+        </div>
+      </article>
+    </template>
+
+    <template id="activityItemTemplate">
+      <article class="activity-item">
+        <div class="activity-item-top">
+          <span class="activity-badge"></span>
+          <time class="activity-time"></time>
+        </div>
+        <h4 class="activity-restaurant"></h4>
+        <p class="activity-meta"></p>
+        <p class="activity-note"></p>
+      </article>
+    </template>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

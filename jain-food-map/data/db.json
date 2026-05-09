@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "users": [
+    {
+      "id": "seed-community",
+      "displayName": "Community Seed",
+      "email": "seed@example.com",
+      "passwordHash": "43c0a06d3be15dc426da8046fb86420c:a0363f6f8e080851e5e6f55f28e17044a093f361780b4b82bf2b9994362c617e9b513be2a8924385c50ecf44650f86b97519ff18407c92696555a9c6b2d0c3a3",
+      "createdAt": "2026-05-01T12:00:00.000Z"
+    },
+    {
+      "id": "user-6f6390ceea6ed2a1",
+      "displayName": "deep",
+      "email": "deepsanghavi1002@gmail.com",
+      "passwordHash": "bde45fbd720c6ed9ce21806a7edfdb98:4d8f90899698155c45dddd2d40d1f21f6ac79581583ed39073859d0ee4389aac59d86c490eeb308038540ca6c5b22df13f8c087015ae24f3469518e42e95464c",
+      "createdAt": "2026-05-09T01:15:25.778Z"
+    }
+  ],
+  "restaurants": [
+    {
+      "id": "seed-1",
+      "name": "Saffron Courtyard",
+      "address": "Journal Square, Jersey City",
+      "notes": "Kitchen understands Jain prep. Ask them to avoid potato in the gravies.",
+      "latitude": 40.7312,
+      "longitude": -74.0648,
+      "tags": [
+        "Pure Veg",
+        "Custom Jain Prep",
+        "Family Friendly"
+      ],
+      "dishOptions": [
+        {
+          "name": "Jain pani puri",
+          "note": "Confirm the filling is made without potato."
+        },
+        {
+          "name": "Paneer tikka",
+          "note": "Ask for no onion or garlic in the marinade."
+        }
+      ],
+      "createdAt": "2026-05-01T12:00:00.000Z",
+      "updatedAt": "2026-05-03T12:30:00.000Z",
+      "createdByUserId": "seed-community",
+      "createdByName": "Community Seed",
+      "status": "verified"
+    },
+    {
+      "id": "seed-2",
+      "name": "Lotus Tiffin House",
+      "address": "Edison, New Jersey",
+      "notes": "Great for breakfast. Confirm the sambar recipe because it changes seasonally.",
+      "latitude": 40.5187,
+      "longitude": -74.4121,
+      "tags": [
+        "Pure Veg",
+        "Vegan Options",
+        "Clearly Marked Menu"
+      ],
+      "dishOptions": [
+        {
+          "name": "Jain masala dosa",
+          "note": "Ask for a version without potato filling."
+        },
+        {
+          "name": "Idli and tomato chutney",
+          "note": "Confirm no onion or garlic in the chutney."
+        }
+      ],
+      "createdAt": "2026-05-02T09:00:00.000Z",
+      "updatedAt": "2026-05-09T01:16:16.942Z",
+      "createdByUserId": "seed-community",
+      "createdByName": "Community Seed",
+      "status": "verified"
+    },
+    {
+      "id": "seed-3",
+      "name": "Turmeric Table",
+      "address": "Murray Hill, Manhattan",
+      "notes": "Best results when you clearly mention no onion, no garlic, and no root vegetables.",
+      "latitude": 40.7486,
+      "longitude": -73.9787,
+      "tags": [
+        "Custom Jain Prep"
+      ],
+      "dishOptions": [
+        {
+          "name": "Jain hakka noodles",
+          "note": "Works when the kitchen substitutes cabbage and peppers only."
+        },
+        {
+          "name": "Veg fried rice",
+          "note": "Ask them to skip carrots, onions, and garlic."
+        }
+      ],
+      "createdAt": "2026-05-03T16:00:00.000Z",
+      "updatedAt": "2026-05-09T01:23:16.794Z",
+      "createdByUserId": "seed-community",
+      "createdByName": "Community Seed",
+      "status": "needs_review"
+    }
+  ],
+  "activity": [
+    {
+      "id": "activity-62dcc79c712a7d8f",
+      "restaurantId": "seed-3",
+      "restaurantName": "Turmeric Table",
+      "userId": "user-6f6390ceea6ed2a1",
+      "userName": "deep",
+      "action": "needs_review",
+      "note": "appetizers ar enot jain now",
+      "createdAt": "2026-05-09T01:23:16.795Z"
+    },
+    {
+      "id": "activity-7969a38da218ebec",
+      "restaurantId": "seed-2",
+      "restaurantName": "Lotus Tiffin House",
+      "userId": "user-6f6390ceea6ed2a1",
+      "userName": "deep",
+      "action": "verified",
+      "note": "Confirmed the menu or Jain ordering instructions are still accurate.",
+      "createdAt": "2026-05-09T01:16:16.942Z"
+    },
+    {
+      "id": "activity-seed-1",
+      "restaurantId": "seed-1",
+      "restaurantName": "Saffron Courtyard",
+      "userId": "seed-community",
+      "userName": "Community Seed",
+      "action": "verified",
+      "note": "Confirmed the Jain pani puri and paneer tikka still work with a quick note to the staff.",
+      "createdAt": "2026-05-03T12:30:00.000Z"
+    },
+    {
+      "id": "activity-seed-2",
+      "restaurantId": "seed-2",
+      "restaurantName": "Lotus Tiffin House",
+      "userId": "seed-community",
+      "userName": "Community Seed",
+      "action": "needs_review",
+      "note": "Someone should recheck the sambar because the recipe may now include onion.",
+      "createdAt": "2026-05-04T10:15:00.000Z"
+    },
+    {
+      "id": "activity-seed-3",
+      "restaurantId": "seed-3",
+      "restaurantName": "Turmeric Table",
+      "userId": "seed-community",
+      "userName": "Community Seed",
+      "action": "added",
+      "note": "Added as a new place that can prepare Jain-style Indo-Chinese dishes on request.",
+      "createdAt": "2026-05-03T16:00:00.000Z"
+    }
+  ]
+}

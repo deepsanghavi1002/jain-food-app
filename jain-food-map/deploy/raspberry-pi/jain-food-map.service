@@ -1,0 +1,18 @@
+[Unit]
+Description=Jain Food Map
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/opt/jain-food-map
+EnvironmentFile=/opt/jain-food-map/deploy/raspberry-pi/jain-food-map.env
+ExecStart=/opt/jain-food-map/start.sh
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
